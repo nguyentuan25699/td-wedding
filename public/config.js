@@ -35,10 +35,10 @@ window.WEDDING_CONFIG = {
 
   // The wedding ceremony card: time, place, and the two buttons (map link and calendar file)
   event: {
-    time: "10:00",
-    venue: "Trống đồng palace - Phòng Seraphine 2 tầng 3",
+    time: "10:30", // guests are welcomed at 10:30 (programme below)
+    venue: "Trống Đồng Palace - Phòng Seraphine\u00a02 tầng\u00a03", // \u00a0 keeps "Seraphine 2" and "tầng 3" on one line
     address:
-      "Tòa nhà Hancorp Plaza, Trần Đăng Ninh/72 Plaza, Làng Quốc tế Thăng Long, Cầu Giấy, Hà Nội",
+      "Tòa Nhà Hancorp Plaza, 72 Trần Đăng Ninh, P.\u00a0Nghĩa\u00a0Đô, TP.\u00a0Hà\u00a0Nội",
     map: "https://maps.app.goo.gl/NL9vRXx32bXFJg9c8",
     hours: 3,
     sketch: "lanterns", // drawing at the top of the card (assets/js/sketches.js)
@@ -46,10 +46,9 @@ window.WEDDING_CONFIG = {
 
   // Programme rows, each with a hand-drawn sketch. [] hides the section.
   program: [
-    // TODO confirm times and titles
-    { sketch: "houseBride", time: "TODO", key: "eventVuQuy", note: "" },
-    { sketch: "tea", time: "TODO", key: "eventThanhHon", note: "" },
-    { sketch: "cake", time: "TODO", key: "eventTiec", note: "" },
+    { sketch: "houseBride", time: "10:30", key: "eventDonKhach", note: "" },
+    { sketch: "tea", time: "11:15", key: "eventBaoHy", note: "" },
+    { sketch: "cake", time: "11:30", key: "eventKhaiTiec", note: "" },
   ],
 
   // Hero photo and album. Empty values show the designed placeholders.
@@ -95,17 +94,16 @@ window.WEDDING_CONFIG = {
       dear: "Thân gửi",
       open: "Mở thiệp",
       invite: "Trân trọng kính mời",
-      heroKicker: "Lễ thành hôn",
+      heroKicker: "Lễ báo hỷ",
       brideLabel: "Cô dâu",
       groomLabel: "Chú rể",
-      heroLead: "Trân trọng kính mời Quý khách đến dự tiệc cưới của chúng tôi",
+      heroLead: "Trân trọng kính mời Quý khách đến chung vui cùng chúng mình",
       heroQuote:
         "Có những điều đến đúng lúc,\nvà có những người đáng để chờ đợi.", // \n breaks the line
       familyTitle: "Gia đình hai bên",
-      familyIntro: "Trân trọng báo tin lễ thành hôn của con chúng tôi",
+      familyIntro: "Hân hạnh báo tin vui của con chúng tôi",
       nhaGai: "Nhà gái",
       nhaTrai: "Nhà trai",
-      eventsTitle: "Lễ cưới",
       factTime: "Giờ",
       factDate: "Ngày",
       factLunar: "Âm lịch",
@@ -114,11 +112,11 @@ window.WEDDING_CONFIG = {
       addCalendar: "Lưu vào lịch",
       calendarIcs: "Tải tệp .ics",
       calendarGoogle: "Google Calendar",
-      eventTitle: "Lễ thành hôn",
+      eventTitle: "Lễ báo hỷ",
       programTitle: "Chương trình",
-      eventVuQuy: "Lễ vu quy",
-      eventThanhHon: "Lễ thành hôn",
-      eventTiec: "Tiệc cưới",
+      eventDonKhach: "Đón khách",
+      eventBaoHy: "Lễ báo hỷ",
+      eventKhaiTiec: "Khai tiệc",
       whenTitle: "Ngày chung đôi",
       daysLeft: "Còn {n} ngày nữa",
       dayLeft: "Còn {n} ngày nữa",
@@ -172,17 +170,16 @@ window.WEDDING_CONFIG = {
       dear: "Dear",
       open: "Open the invitation",
       invite: "With joy, we invite you",
-      heroKicker: "Wedding ceremony",
+      heroKicker: "Wedding celebration",
       brideLabel: "Bride",
       groomLabel: "Groom",
       heroLead: "We joyfully invite you to our wedding celebration",
       heroQuote:
         "Some things arrive at exactly the right time,\nand some people are worth the wait.",
       familyTitle: "Our families",
-      familyIntro: "With joy, we announce the wedding of our children",
+      familyIntro: "With joy, we share the happy news of our children",
       nhaGai: "Bride's family",
       nhaTrai: "Groom's family",
-      eventsTitle: "The ceremony",
       factTime: "Time",
       factDate: "Date",
       factLunar: "Lunar",
@@ -191,11 +188,11 @@ window.WEDDING_CONFIG = {
       addCalendar: "Add to calendar",
       calendarIcs: "Download .ics",
       calendarGoogle: "Google Calendar",
-      eventTitle: "Wedding ceremony",
+      eventTitle: "Wedding celebration",
       programTitle: "Programme",
-      eventVuQuy: "Bride's arrival ceremony",
-      eventThanhHon: "Wedding ceremony",
-      eventTiec: "Wedding reception",
+      eventDonKhach: "Welcoming guests",
+      eventBaoHy: "Wedding celebration",
+      eventKhaiTiec: "Lunch is served",
       whenTitle: "The day",
       daysLeft: "{n} days to go",
       dayLeft: "{n} day to go",
