@@ -15,25 +15,31 @@
 ## Stack — NON-NEGOTIABLE
 - Plain HTML, CSS, vanilla JavaScript. No build step. No framework, no bundler, no npm packages, no TypeScript, no Tailwind, no jQuery.
 - Never propose migrating to React/Next/Vite or adding a dependency. If something truly needs a library, stop and ask first.
-- Must keep working when served by `python3 -m http.server 8080` and deployed as static files on Vercel.
+- Must keep working when served by `python3 -m http.server -d public 8080` and deployed as static files (home server via nginx, Vercel as backup with Root Directory `public`).
+- Only `public/` is published. Everything else (docs, tests, apps-script, this file, `.git`) must never be reachable on the site, so never point a web server at the repo root.
 
 ## File responsibilities (keep them separate)
 ```
-index.html              page skeleton + <head> meta/OG tags only, no copy
-config.js               ALL content: names, dates, venues, photos, music, RSVP URL, VI/EN text
-assets/css/style.css    all styling; design tokens live in :root at the top
-assets/js/main.js       page logic: language, text, hero, family, envelope opening, reveals, music
-assets/js/events.js     ceremony card, programme rows, date section (tear-off calendar or month page)
-assets/js/album.js      gallery grid + full-screen viewer, self-contained
-assets/js/rsvp.js       RSVP form: cleaning and checks (pure, unit tested), send to Apps Script
-assets/js/calendar.js   date helpers (month weeks, days between), pure, unit tested
-assets/js/flora.js      cover florals and falling petals (generated line art)
-assets/js/guest.js      ?to= guest name sanitising (pure functions, unit tested)
-assets/js/sketches.js   hand-drawn line illustrations (houses, lanterns, tea, cake, thread), ported from the reference per README
-tests/                  node:test suite, see "Tests" below
-docs/design-brief.md    palette, fonts, layout, opening animation spec
-apps-script/Code.gs     RSVP -> Google Sheet
+public/                        the published site, nothing else goes here
+  index.html                   page skeleton + <head> meta/OG tags only, no copy
+  config.js                    ALL content: names, dates, venues, photos, music, RSVP URL, VI/EN text
+  assets/css/style.css         all styling; design tokens live in :root at the top
+  assets/js/main.js            page logic: language, text, hero, family, envelope opening, reveals, music
+  assets/js/events.js          ceremony card, programme rows, date section (tear-off calendar or month page)
+  assets/js/album.js           gallery grid + full-screen viewer, self-contained
+  assets/js/rsvp.js            RSVP form: cleaning and checks (pure, unit tested), send to Apps Script
+  assets/js/calendar.js        date helpers (month weeks, days between), pure, unit tested
+  assets/js/flora.js           cover florals and falling petals (generated line art)
+  assets/js/guest.js           ?to= guest name sanitising (pure functions, unit tested)
+  assets/js/sketches.js        hand-drawn line illustrations (houses, lanterns, tea, cake, thread), ported from the reference per README
+  assets/images/web/           published photo copies (album grid, full-size viewer, hero)
+originals/                     full-size camera originals, git-ignored, never published
+tests/                         node:test suite, see "Tests" below
+docs/design-brief.md           palette, fonts, layout, opening animation spec
+apps-script/Code.gs            RSVP -> Google Sheet (server-side checks, unit tested)
+.github/                       manual load-test workflow (never scheduled, never posts to Apps Script)
 ```
+- Paths below such as `config.js`, `main.js` or `assets/...` mean the files inside `public/`.
 - New content goes into `config.js`, never hard-coded in HTML or JS.
 - The sections after the cover (hero to closing) follow the reference layout (`example/`), with our names and content. The cover (envelope opening) is ours and stays ours.
 - If `main.js` grows past ~600 lines, split by feature into `assets/js/<feature>.js` (plain `<script defer>` tags, no modules unless already used). Each file owns one feature.
@@ -91,10 +97,11 @@ apps-script/Code.gs     RSVP -> Google Sheet
 - Submit one test RSVP and confirm the row lands in the Sheet.
 
 ## Tests — MANDATORY for code changes
-- Run `node --test tests/*.test.js` from the project root. All tests must pass before a task is reported done.
+- Run `node --test tests/` from the project root. All tests must pass before a task is reported done.
 - Node built-ins only (`node:test`, `node:assert`, `node:vm`, `fs`). No npm packages, no `package.json`, no test framework, no browser test runner in the repo.
 - Tests live in `tests/`, one file per area:
   - `guest.test.js`: `?to=` sanitising (text only, max 40 characters, fallback).
+  - `apps-script.test.js`: `Code.gs` in a fake Apps Script: honeypot and invalid fields store nothing, caps, formula escaping, duplicates stored once, 20 per minute, lock, no `doGet`, phone rule matches the form.
   - `config.test.js`: every key the page reads exists, VI and EN keys match, unfinished facts stay `TODO`, no gift/bank section, no phone numbers.
   - `html.test.js`: every `getElementById` and `data-*` hook has a matching element, i18n keys exist in both languages, script order and `defer`, no inline handlers, no `innerHTML`, no `alert`/`confirm`/`prompt`, console only in the error handler.
   - `css.test.js`: palette tokens in `:root` only, no raw hex elsewhere, every `var()` defined, no `!important`, no `100vh`, transitions limited to `transform`/`opacity`/`stroke-dashoffset`, keyframes defined, reduced-motion block present.

@@ -1,6 +1,7 @@
 .DS_Store
 node_modules/
 example/
-# Full-size camera originals: only the web/ copies are published
-assets/images/*.JPG
-assets/images/*.jpg
+# Full-size camera originals live outside public/ and stay out of git; only public/assets/images/web/ copies are published
+originals/
+public/assets/images/*.JPG
+public/assets/images/*.jpg
